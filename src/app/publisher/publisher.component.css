@@ -1,0 +1,88 @@
+/* Page layout */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.row {
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}
+
+.inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* The two authoring boxes (Header input + Body editor) */
+.text, .editor, textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d7d7d7;
+  border-radius: 6px;
+  font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+  font-size: 16px;
+}
+
+.editor {
+  min-height: 320px; /* always visible paste area */
+  background: #fff;
+  line-height: 1.6;
+}
+
+  /* Grey hint when Body editor is empty */
+  .editor:empty::before {
+    content: attr(data-placeholder);
+    color: #888;
+    pointer-events: none;
+  }
+
+.toolbar, .actions {
+  display: flex;
+  gap: 8px;
+  margin: 8px 0;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+  .actions.small {
+    gap: 6px;
+  }
+
+/* Card-like container to match your example */
+.preview {
+  margin-top: 12px;
+}
+
+.announcement-card {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px 28px;
+  background: #f7faf7; /* pale green-ish backdrop */
+  border: 1px solid #dfe9df;
+  border-left: 6px solid #b4d0b4; /* accent */
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(0,0,0,.04);
+}
+
+/* Header (plain text) rendered as page heading; not red */
+.site-header {
+  margin: 0 0 16px 0;
+  text-align: left;
+}
+
+/* Optional: green section headings inside body (toolbar button applies this) */
+.announcement-body .section-heading {
+  color: #0b5e3c; /* dark green */
+  font-weight: 700;
+  margin: 1rem 0 .25rem;
+}
+
+/* Slightly softer body color for readability */
+.announcement-body {
+  color: #132b21;
+}

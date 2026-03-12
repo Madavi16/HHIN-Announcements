@@ -1,0 +1,129 @@
+<h2>Publish Announcement</h2>
+
+<!-- 1) HEADER (plain text). Shown bold in Preview (not red) -->
+<div class="field">
+  <label>Header (plain text)</label>
+  <input class="text"
+         type="text"
+         [(ngModel)]="headerText"
+         placeholder="HHIN+ Announcements" />
+</div>
+
+<!-- 2) DATE SELECTOR for the Posted line under the Body title -->
+<div class="field row">
+  <label for="posted">Posted date (appears under Body title):</label>
+  <input id="posted" type="date" [(ngModel)]="postedDate" />
+  <label class="inline">
+    <input type="checkbox" [(ngModel)]="prefixPosted" />
+    Prefix with “Posted ”
+  </label>
+</div>
+
+<!-- 3) BODY: paste Word/Outlook text; edit with toolbar -->
+<div class="field">
+  <label>Body (paste Word/Outlook text)</label>
+
+  <!-- Toolbar (custom; no third-party) -->
+  <div class="toolbar">
+    <!-- Basic text styles -->
+    <button type="button" (click)="applyHeading('h2')" title="Heading 2">H2</button>
+    <button type="button" (click)="format('bold')" title="Bold"><b>B</b></button>
+    <button type="button" (click)="format('italic')" title="Italic"><i>I</i></button>
+    <button type="button" (click)="format('underline')" title="Underline"><u>U</u></button>
+
+    <!-- Alignment -->
+    <button type="button" (click)="align('left')" title="Align left">Left</button>
+    <button type="button" (click)="align('center')" title="Align center">Center</button>
+    <button type="button" (click)="align('right')" title="Align right">Right</button>
+
+    <!-- Lists -->
+    <button type="button" (click)="formatList('ul')" title="Bulleted list">• List</button>
+    <button type="button" (click)="formatList('ol')" title="Numbered list">1. List</button>
+
+    <!-- Link -->
+    <button type="button" (click)="makeLink()" title="Insert link">Link</button>
+
+    <!-- Colors -->
+    <label class="inline">
+      Text
+      <input type="color" (input)="applyTextColor($any($event.target).value)" />
+    </label>
+    <label class="inline">
+      Highlight
+      <input type="color" (input)="applyHighlightColor($any($event.target).value)" />
+    </label>
+
+    <!-- Font family & size -->
+    <select (change)="setFontFamily($any($event.target).value)" title="Font family">
+      <option value="">Font family…</option>
+      <option>Segoe UI</option>
+      <option>Arial</option>
+      <option>Calibri</option>
+      <option>Cambria</option>
+      <option>Times New Roman</option>
+      <option>Georgia</option>
+      <option>Tahoma</option>
+      <option>Verdana</option>
+    </select>
+
+    <select (change)="setFontSizePx($any($event.target).value)" title="Font size">
+      <option value="">Font size…</option>
+      <option>12</option>
+      <option>14</option>
+      <option>16</option>
+      <option>18</option>
+      <option>20</option>
+      <option>22</option>
+      <option>24</option>
+    </select>
+
+    <!-- Section heading (green) + Table + Clear -->
+    <button type="button" (click)="applySectionHeading()" title="Section heading (green)">Section heading</button>
+    <button type="button" (click)="insertTable()" title="Insert table">Table</button>
+    <button type="button" (click)="clearInline()" title="Clear inline styles">Clear Styles</button>
+  </div>
+
+  <!-- CONTENTEDITABLE EDITOR (no [innerHTML], no (input) to avoid caret jumps) -->
+  <div class="editor announcement-body"
+       #editor
+       contenteditable="true"
+       data-placeholder="Paste your announcement here (first line = Title)."
+       (paste)="onPaste($event, editor)">
+  </div>
+</div>
+
+<!-- 4) Actions for preview/send and NEW: HTML generation -->
+<div class="actions" *ngIf="!previewMode">
+  <button type="button" (click)="enterPreview()">Preview</button>
+  <button type="button" (click)="send()">Send</button>
+
+  <!-- NEW: Generate portable HTML snippet from current editor -->
+  <button type="button" (click)="generateHtml()">Generate HTML</button>
+</div>
+
+<!-- 5) NEW: Generated HTML (read-only box you can copy/download/store) -->
+<div class="field" *ngIf="generatedHtml">
+  <label>Generated HTML (copy or download)</label>
+  <textarea rows="12" [value]="generatedHtml" readonly></textarea>
+  <div class="actions small">
+    <button type="button" (click)="copyHtml()">Copy HTML</button>
+    <button type="button" (click)="downloadHtml()">Download .html</button>
+    <label class="inline">
+      <input type="checkbox" [(ngModel)]="includeHeaderInSnippet" />
+      Include page Header in the snippet
+    </label>
+  </div>
+</div>
+
+<!-- 6) PREVIEW (card layout like your screenshot) -->
+<div class="preview" *ngIf="previewMode">
+  <div class="announcement-card">
+    <h1 *ngIf="headerText.trim()" class="site-header"><b>{{ headerText }}</b></h1>
+    <div class="announcement-body" [innerHTML]="sanitizedHtml()"></div>
+  </div>
+
+  <div class="actions">
+    <button type="button" (click)="backToEdit()">Back</button>
+    <button type="button" (click)="send()">Send</button>
+  </div>
+</div>

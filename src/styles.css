@@ -1,0 +1,112 @@
+/* Links in the BODY area: blue + underline */
+.announcement-body a {
+  color: #0b5cbf;
+  text-decoration: underline;
+}
+
+/* First line inside BODY becomes the "body title" (red + centered) */
+.announcement-body .body-title {
+  color: #d32f2f; /* red */
+  text-align: center;
+  font-weight: 800;
+  font-size: 1.8rem;
+  margin: 0 0 .35rem 0;
+}
+
+/* Posted date under the title (red + centered, a bit smaller) */
+.announcement-body .body-date {
+  color: #d32f2f; /* red */
+  text-align: center;
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin: 0 0 1rem 0;
+}
+
+/* Tables: keep structure & show clean borders */
+.announcement-body table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.announcement-body th, .announcement-body td {
+  border: 1px solid #cfd8cf;
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.announcement-body thead th {
+  background: #eef5ee;
+  font-weight: 700;
+}
+
+/* Readability + horizontal scroll for wide tables */
+.announcement-body {
+  line-height: 1.6;
+  overflow-x: auto;
+}
+
+  .announcement-body p {
+    margin: 0 0 .6rem 0;
+  }
+
+  .announcement-body ul, .announcement-body ol {
+    margin: .6rem 0 .6rem 1.25rem;
+  }
+
+
+  /* Links in the BODY area: blue + underline */
+  .announcement-body a {
+    color: #0b5cbf;
+    text-decoration: underline;
+  }
+
+  /* First line inside BODY becomes the "body title" (red + centered) */
+  .announcement-body .body-title {
+    color: #d32f2f; /* red */
+    text-align: center;
+    font-weight: 800;
+    font-size: 1.8rem;
+    margin: 0 0 .35rem 0;
+  }
+
+  /* Posted date under the title (red + centered, a bit smaller) */
+  .announcement-body .body-date {
+    color: #d32f2f; /* red */
+    text-align: center;
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin: 0 0 1rem 0;
+  }
+
+  /* Tables: keep structure & show clean borders */
+  .announcement-body table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .announcement-body th, .announcement-body td {
+    border: 1px solid #cfd8cf;
+    padding: 8px;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .announcement-body thead th {
+    background: #eef5ee;
+    font-weight: 700;
+  }
+
+/* Readability + horizontal scroll for wide tables */
+.announcement-body {
+  line-height: 1.6;
+  overflow-x: auto;
+}
+
+  .announcement-body p {
+    margin: 0 0 .6rem 0;
+  }
+
+  .announcement-body ul, .announcement-body ol {
+    margin: .6rem 0 .6rem 1.25rem;
+  }
